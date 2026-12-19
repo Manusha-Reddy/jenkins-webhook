@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-depoyment
+  labels:
+    name: my-app
+    app: frontend
+spec:
+  template:
+    metadata:
+      name: my=prod
+      labels:
+        name: my-prod
+        app: frontend
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+  selector:
+    matchLabels:
+      app: frontend
+  replicas: 3
+  

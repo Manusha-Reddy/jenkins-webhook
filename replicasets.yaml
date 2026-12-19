@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: myapp-rc
+  labels:
+    type: front-end
+spec:
+  template:
+    metadata:
+      name: myapp-rc
+      labels:
+        type: front-end
+    spec:
+      containers:
+        - name: my-pod
+          image: my-pod
+  selector:
+    matchLabels:
+      type: front-end
+  replicas: 3
+    
+    
+    
